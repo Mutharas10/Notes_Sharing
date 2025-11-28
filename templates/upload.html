@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Upload Note</h2>
+<form method="POST" enctype="multipart/form-data">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">
+    {{ form.title.label }} {{ form.title(class="form-control") }}
+  </div>
+  <div class="mb-3">
+    {{ form.subject.label }} {{ form.subject(class="form-control") }}
+  </div>
+  <div class="mb-3">
+    {{ form.semester.label }} {{ form.semester(class="form-control") }}
+  </div>
+  <div class="mb-3">
+    {{ form.file.label }} {{ form.file(class="form-control") }}
+  </div>
+  {{ form.submit(class="btn btn-primary") }}
+</form>
+{% endblock %}

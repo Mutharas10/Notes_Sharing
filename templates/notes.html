@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Search Results for "{{ query }}"</h2>
+<div class="row">
+  {% for note in notes %}
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5>{{ note.title }}</h5>
+          <p>{{ note.subject }} - {{ note.semester }}</p>
+          <p class="text-muted mb-2">Uploaded by: {{ note.author.name }}</p>
+          <a href="{{ url_for('download', filename=note.file_path) }}" class="btn btn-primary">Download</a>
+          <a href="{{ url_for('note_detail', note_id=note.id) }}" class="btn btn-secondary">View</a>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <p>No notes found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

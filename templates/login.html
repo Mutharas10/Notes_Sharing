@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Login</h2>
+<form method="POST">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">
+    {{ form.email.label }} {{ form.email(class="form-control", type="email", autocomplete="username", autocapitalize="none", spellcheck="false", required=True) }}
+    {% for err in form.email.errors %}
+      <div class="text-danger small">{{ err }}</div>
+    {% endfor %}
+  </div>
+  <div class="mb-3">
+    {{ form.password.label }} {{ form.password(class="form-control", autocomplete="current-password", minlength="6", required=True) }}
+    {% for err in form.password.errors %}
+      <div class="text-danger small">{{ err }}</div>
+    {% endfor %}
+  </div>
+  {{ form.submit(class="btn btn-primary") }}
+</form>
+{% endblock %}

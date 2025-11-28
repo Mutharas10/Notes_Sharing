@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ note.title }}</h2>
+<p><strong>Subject:</strong> {{ note.subject }} | <strong>Semester:</strong> {{ note.semester }}</p>
+<a href="{{ url_for('download', filename=note.file_path) }}" class="btn btn-primary">Download PDF</a>
+
+<hr>
+<h4>Comments</h4>
+<form method="POST">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">
+    {{ form.comment_text(class="form-control", rows="3") }}
+  </div>
+  {{ form.submit(class="btn btn-success") }}
+</form>
+
+<ul class="list-group mt-3">
+  {% for comment in comments %}
+    <li class="list-group-item">
+      <strong>{{ comment.user.name }}</strong> ({{ comment.timestamp.strftime('%Y-%m-%d %H:%M') }}):<br>
+      {{ comment.comment_text }}
+    </li>
+  {% else %}
+    <li class="list-group-item">No comments yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
